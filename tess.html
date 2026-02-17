@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Fake Lock Screen</title>
+
+<style>
+  body{
+    margin:0;
+    background:black;
+    color:red;
+    font-family:monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+  }
+
+  input{
+    padding:10px;
+    font-size:18px;
+    text-align:center;
+    background:black;
+    border:2px solid red;
+    color:red;
+    outline:none;
+  }
+
+  h1{
+    text-shadow:0 0 10px red;
+  }
+</style>
+</head>
+<body>
+
+<h1>🔒 DEVICE LOCKED 🔒</h1>
+<p>Masukkan kode untuk membuka</p>
+
+<input type="password" id="code" placeholder="Enter Code">
+
+<script>
+const password = "1234"; // kode keluar
+
+document.getElementById("code")
+.addEventListener("keydown", function(e){
+
+  if(e.key === "Enter"){
+
+    if(this.value === password){
+      alert("Unlocked ✅");
+      document.body.innerHTML =
+        "<h1 style='color:lime'>Device Unlocked</h1>";
+    }else{
+      alert("Wrong Code ❌");
+    }
+
+  }
+
+});
+
+// ESC juga bisa keluar (aman)
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){
+    alert("Exit (Safety Key) ✅");
+    window.close();
+  }
+});
+</script>
+
+</body>
+</html>
